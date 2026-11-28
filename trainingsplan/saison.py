@@ -29,7 +29,7 @@ WOCHEN: list[tuple[str, int, bool]] = [
     # erster Block bis 14.12., dann Erholungswoche 21.12.
     ("2026-11-09", 411, False), ("2026-11-16", 383, False),
     # Phase 1 Grundlage I
-    ("2026-11-23", 480, False), ("2026-11-30", 505, False), ("2026-12-07", 530, False), ("2026-12-14", 550, False),
+    ("2026-11-23", 480, False), ("2026-11-30", 515, False), ("2026-12-07", 530, False), ("2026-12-14", 550, False),
     ("2026-12-21", 370, True),
     ("2026-12-28", 590, False), ("2027-01-04", 610, False), ("2027-01-11", 620, False),
     ("2027-01-18", 420, True),
@@ -66,8 +66,8 @@ _TAPER_SCHWIMMEN = {"2027-07-26": 130, "2027-08-02": 70, "2027-08-09": 30,  # Re
                     "2027-08-16": 100, "2027-08-23": 120, "2027-08-30": 90}
 _TAPER_KRAFT = {"2027-07-26": 20, "2027-08-02": 10, "2027-08-09": 0, "2027-08-16": 20, "2027-08-23": 30, "2027-08-30": 10}
 # Lauf-Anteil vom Rest (Rad + Lauf): Laufen ist der Engpass und wächst langsam
-_LAUF_ANTEIL = [("2026-11-16", 0.26), ("2027-02-01", 0.27), ("2027-03-01", 0.29), ("2027-04-01", 0.31),
-                ("2027-05-01", 0.33), ("2027-05-17", 0.35)]
+_LAUF_ANTEIL = [("2026-11-16", 0.32), ("2027-01-01", 0.33), ("2027-02-01", 0.34), ("2027-03-01", 0.35),
+                ("2027-05-01", 0.36), ("2027-05-17", 0.37)]  # ab 28.11.2026 erhöht: Laufen ist der Engpass
 # geschätzte TSS pro Stunde (konservativ) für die Stundenschätzung
 TSS_PRO_STUNDE = {"Ride": 34, "Run": 48, "Swim": 35, "Other": 14}  # aus deinen Aktivitäten seit August gemessen
 # Rad: TSS pro Stunde steigt mit dem Intensitätsanteil (Grundlage Z2 ca. 32, später Schwelle/VO2max/Renntempo)
@@ -466,12 +466,13 @@ PHASEN: list[tuple[str, str, str]] = [
 _SPORT_FEST = {
     "2026-11-09": {"Ride": 167, "Run": 55, "Swim": 157, "Other": 32},  # 24-h-Schwimmen Fr/Sa, Rad-Test So
     "2026-11-16": {"Ride": 240, "Run": 60, "Swim": 45, "Other": 38},  # Koppel Harz Mo, Di frei, Kraft Beine Mi, Rad 2:30 Sa
-    "2026-11-23": {"Ride": 225, "Run": 95, "Swim": 105, "Other": 55},  # Laktattest Mo (17 TSS), Kraft voll, Di locker, Sa 2:30 h + CSS-Test
+    "2026-11-23": {"Ride": 225, "Run": 95, "Swim": 105, "Other": 55},
+    "2026-11-30": {"Ride": 240, "Run": 125, "Swim": 120, "Other": 30},  # 5 Läufe (ca. 2:30 h), Heat-Ride Di, Sweet Spot Do  # Laktattest Mo (17 TSS), Kraft voll, Di locker, Sa 2:30 h + CSS-Test
     # Abitur (schriftlich 16.04.-10.05.): weniger Rad, Laufen bleibt stabil (kurze lockere Läufe sind zeitsparend und
     # vermeiden einen Sprung im Laufumfang zu Phase 4)
-    "2027-04-19": {"Ride": 270, "Run": 168, "Swim": 130, "Other": 22},
-    "2027-04-26": {"Ride": 263, "Run": 175, "Swim": 130, "Other": 22},
-    "2027-05-03": {"Ride": 237, "Run": 176, "Swim": 135, "Other": 22},
+    "2027-04-19": {"Ride": 255, "Run": 183, "Swim": 130, "Other": 22},
+    "2027-04-26": {"Ride": 250, "Run": 188, "Swim": 130, "Other": 22},
+    "2027-05-03": {"Ride": 223, "Run": 190, "Swim": 135, "Other": 22},
 }
 
 

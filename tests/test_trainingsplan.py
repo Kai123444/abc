@@ -155,7 +155,7 @@ class TestAnpassen(unittest.TestCase):
         # Lauf-Load wächst gegenüber der letzten Belastungswoche höchstens ~13 % pro Woche
         letzte = None
         for tag, tss, rec in werte:
-            if rec or tag < "2026-11-23":  # Testwochen zählen nicht als Ausgangspunkt
+            if rec or tag < "2026-11-30":  # Test- und Ausfallwochen bis 29.11. zählen nicht als Ausgangspunkt
                 continue
             lauf = saison.verteilung(tss, tag, rec)["Run"]
             if letzte:

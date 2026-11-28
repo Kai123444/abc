@@ -49,6 +49,7 @@ RENNRATEN = {"race_olympisch": (130, 95), "race_kurz": (130, 100), "race_mitteld
 # Darmtraining: (Datum, Sport, Rate g/h, Zusatz). Rate steigt über die Saison, jeweils bei einem langen Tag.
 GUT: list[tuple[str, str, int, str]] = [
     ("2026-11-28", "Rad", 85, "Darm nach der Pause neu wecken: du hast als Profi schon über 100 g/h genommen, deshalb startet der Aufbau hoch."),
+    ("2026-12-05", "Rad", 90, "Zwischenschritt zu 95 g/h am 12.12."),
     ("2026-12-12", "Rad", 95, "Ab hier Verhältnis 1:0,8."),
     ("2027-01-09", "Rad", 105, ""),
     ("2027-01-30", "Rad", 110, ""),
