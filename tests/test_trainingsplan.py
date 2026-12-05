@@ -255,6 +255,20 @@ class TestAnpassen(unittest.TestCase):
         self.assertEqual(ev["start_date_local"], "2026-11-11T00:00:00")
 
 
+class TestLaufleistung(unittest.TestCase):
+    def test_umstellen(self):
+        from trainingsplan import laufleistung as ll
+        self.assertEqual(ll.leistung(257), 383)
+        neu = ll.umstellen("Locker.\n- 45m 6:50/km Pace")
+        self.assertIn("- 45m 255-285w", neu)
+        self.assertIn("Schwelle 380 W", neu)
+        self.assertIn("- 40m 280-310w", ll.umstellen("- 40m 5:50/km Pace"))
+        bahn = "Warmup\n- 15m 6:50/km Pace\n\nIntervalle 5x\n- 400mtr 4:15/km Pace"
+        self.assertIn("- 400mtr 4:15/km Pace", ll.umstellen(bahn))
+        self.assertIn("- 30m 4:15/km Pace", ll.umstellen("- 30m 4:15/km Pace"))
+        self.assertIn("- 5m 6:30/km Pace", ll.umstellen("- 5m 6:30/km Pace"))
+
+
 if __name__ == "__main__":
     unittest.main()
 

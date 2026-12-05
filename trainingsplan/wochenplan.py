@@ -162,7 +162,7 @@ NAECHSTE_WOCHE = [
 
 
 def naechste_woche_events() -> list[dict]:
-    from . import verpflegung
+    from . import laufleistung, verpflegung
     out = []
     for tag, typ, name, text, minuten in NAECHSTE_WOCHE:
         ev = {"start_date_local": f"{tag}T00:00:00", "name": name, "description": text,
@@ -171,6 +171,8 @@ def naechste_woche_events() -> list[dict]:
             ev["category"] = "NOTE"
         else:
             ev.update(category="WORKOUT", type=typ, moving_time=minuten * 60)
+            if typ == "Run":
+                ev["description"] = laufleistung.umstellen(text)
             ev.update(verpflegung.ergaenze(ev))  # Verpflegungsblock + Kohlenhydrate pro Stunde
         out.append(ev)
     return out
