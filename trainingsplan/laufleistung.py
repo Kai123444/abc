@@ -15,7 +15,7 @@ GRUNDLAGE = (280, 310)   # Zone 2 (74-82 % der Schwelle)
 HINWEIS = ("Ziel nach Laufleistung (Garmin, Schwelle 380 W): bergauf Leistung halten und langsamer werden, "
            "bergab locker; der Puls bleibt Obergrenze.")
 
-_SCHRITT = re.compile(r"^- (\d+)m (\d):(\d\d)/km Pace$", re.M)
+_SCHRITT = re.compile(r"^- (\d+)m (\d):(\d\d)(?:-\d:\d\d)?/km Pace$", re.M)
 
 
 def leistung(pace_s_pro_km: float) -> int:
@@ -24,7 +24,8 @@ def leistung(pace_s_pro_km: float) -> int:
 
 
 def umstellen(beschreibung: str, min_minuten: int = 8) -> str:
-    """Gleichmäßige lockere Schritte (ab min_minuten, Pace 5:30/km oder langsamer) auf Leistungsziele umstellen."""
+    """Gleichmäßige lockere Schritte (ab min_minuten, Pace 5:30/km oder langsamer, bei Bereichen zählt die schnellere
+    Grenze) auf Leistungsziele umstellen."""
     def ersetze(m: re.Match) -> str:
         minuten, pace = int(m.group(1)), int(m.group(2)) * 60 + int(m.group(3))
         if minuten < min_minuten or pace < 330:

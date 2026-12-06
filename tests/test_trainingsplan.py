@@ -267,6 +267,7 @@ class TestLaufleistung(unittest.TestCase):
         self.assertIn("- 400mtr 4:15/km Pace", ll.umstellen(bahn))
         self.assertIn("- 30m 4:15/km Pace", ll.umstellen("- 30m 4:15/km Pace"))
         self.assertIn("- 5m 6:30/km Pace", ll.umstellen("- 5m 6:30/km Pace"))
+        self.assertIn("- 26m 280-310w", ll.umstellen("- 26m 5:50-6:20/km Pace"))
 
 
 if __name__ == "__main__":
