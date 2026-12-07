@@ -12,6 +12,7 @@ from datetime import date, timedelta
 FERIEN = [("2026-12-23", "2027-01-02"), ("2027-02-01", "2027-02-06"), ("2027-03-22", "2027-04-03")]
 SCHWIMMEN_VON, LAUF_VON, ENDE = date(2026, 12, 1), date(2026, 12, 9), date(2027, 6, 30)
 KEIN_VEREIN = {"2026-11-18", "2026-11-25", "2026-12-02", "2026-12-09"}  # Mittwoch, Lauf
+KEIN_VEREIN_SCHWIMMEN = {"2026-12-08"}  # Di: keine Zeit um 17:00, eigenes Schwimmen 18:30
 
 SCHWIMMEN = {1: ("17:00", "Vereinstraining Schwimmen (Di 17:00)"), 3: ("17:30", "Vereinstraining Schwimmen (Do 17:30)")}
 LAUF_TEXT = ("Vereinstraining Lauf auf der Bahn in Cottbus, Treffen ca. 17:00: Einlaufen 2-3 km, Lauf-ABC, danach die Intervalle des Trainers "
@@ -29,7 +30,7 @@ def events() -> list[dict]:
     d = SCHWIMMEN_VON
     while d <= ENDE:
         if not _ferien(d):
-            if d.weekday() in SCHWIMMEN:
+            if d.weekday() in SCHWIMMEN and d.isoformat() not in KEIN_VEREIN_SCHWIMMEN:
                 zeit, name = SCHWIMMEN[d.weekday()]
                 out.append({"category": "WORKOUT", "type": "Swim", "name": name, "moving_time": 70 * 60,
                             "start_date_local": f"{d.isoformat()}T00:00:00",
