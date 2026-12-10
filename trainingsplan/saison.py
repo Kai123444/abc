@@ -29,9 +29,9 @@ WOCHEN: list[tuple[str, int, bool]] = [
     # erster Block bis 14.12., dann Erholungswoche 21.12.
     ("2026-11-09", 411, False), ("2026-11-16", 383, False),
     # Phase 1 Grundlage I
-    ("2026-11-23", 480, False), ("2026-11-30", 515, False), ("2026-12-07", 530, False), ("2026-12-14", 550, False),
+    ("2026-11-23", 480, False), ("2026-11-30", 515, False), ("2026-12-07", 530, False), ("2026-12-14", 480, False),  # 10.12.: Last halten statt steigern (mehr Erholung in der Anfangszeit)
     ("2026-12-21", 370, True),
-    ("2026-12-28", 590, False), ("2027-01-04", 610, False), ("2027-01-11", 620, False),
+    ("2026-12-28", 520, False), ("2027-01-04", 560, False), ("2027-01-11", 600, False),
     ("2027-01-18", 420, True),
     # Phase 2 Grundlage II / Aufbau
     ("2027-01-25", 620, False), ("2027-02-01", 650, False), ("2027-02-08", 660, False),
