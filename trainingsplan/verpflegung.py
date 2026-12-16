@@ -53,6 +53,7 @@ GUT: list[tuple[str, str, int, str]] = [
     ("2026-12-12", "Rad", 90, "Wiederholung: 90 g/h vollständig aufgenommen, problemlos vertragen."),
     ("2026-12-23", "Rad", 95, "Ab hier Verhältnis 1:0,8. Erholungstage: 2 h nur Grundlage, der Darm wird trotzdem trainiert."),
     ("2026-12-26", "Rad", 95, "Wiederholung mit Sweet Spot, danach Steigerung."),
+    ("2027-01-02", "Rad", 100, "Zwischenschritt nach zweimal 95 g/h (23./26.12.), nur wenn beide gut vertragen."),
     ("2027-01-09", "Rad", 105, ""),
     ("2027-01-30", "Rad", 110, ""),
     ("2027-02-13", "Rad", 115, ""),
