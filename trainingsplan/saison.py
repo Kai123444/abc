@@ -26,11 +26,11 @@ WOCHEN: list[tuple[str, int, bool]] = [
     # Neu gesetzt 15.11.2026 nach dem Rad-Stufentest und der Faustregel vom 14.11. (CTL unter 50 bis ca. 6/Woche):
     # schnellerer Winteraufbau, Ferien als Blockwochen, Abitur-Wochen 19.04.-09.05. pauschal ca. 570-590 TSS.
     # Phase 0 Tests (Woche 09.11. mit Rad-Stufentest, Woche 16.11. mit Koppel Harz und Lauf-Stufentest Fr);
-    # erster Block bis 14.12., dann Erholungswoche 21.12.
+    # erster Block bis 13.12., Erholung vorgezogen 19.-25.12.
     ("2026-11-09", 411, False), ("2026-11-16", 383, False),
     # Phase 1 Grundlage I
-    ("2026-11-23", 480, False), ("2026-11-30", 515, False), ("2026-12-07", 530, False), ("2026-12-14", 480, False),  # 10.12.: Last halten statt steigern (mehr Erholung in der Anfangszeit)
-    ("2026-12-21", 370, True),
+    ("2026-11-23", 480, False), ("2026-11-30", 515, False), ("2026-12-07", 530, False), ("2026-12-14", 360, True),  # 10.12.: mehr Erholung; 16.12.: Erholung ab Sa 19.12. vorgezogen
+    ("2026-12-21", 485, False),  # Erholung bis Fr 25.12., ab Sa 26.12. (Ferien) wieder Belastung
     ("2026-12-28", 520, False), ("2027-01-04", 560, False), ("2027-01-11", 600, False),
     ("2027-01-18", 420, True),
     # Phase 2 Grundlage II / Aufbau
