@@ -208,7 +208,7 @@ class TestAnpassen(unittest.TestCase):
         self.assertEqual(vp.verhaeltnis(100), (56, 44, "1:0,8"))
         self.assertEqual(vp.verhaeltnis(120), (67, 53, "1:0,8"))
         for tag, sport, rate, _ in vp.GUT:
-            self.assertEqual(d.fromisoformat(tag).weekday(), 5 if sport == "Rad" else 6, tag)  # Sa Rad, So Lauf
+            self.assertIn(d.fromisoformat(tag).weekday(), (4, 5) if sport == "Rad" else (6,), tag)  # Rad Sa (ausnahmsweise Fr), Lauf So
         rad = [r for _, s_, r, _ in vp.GUT if s_ == "Rad"]
         self.assertEqual(rad[0], 85)
         self.assertEqual(max(rad), 130)
